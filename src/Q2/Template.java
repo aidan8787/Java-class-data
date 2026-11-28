@@ -1,4 +1,4 @@
-package Q1;
+package Q2;
 import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;

@@ -33,6 +33,7 @@ public class prog1060b {
                 queue.addAll(backup);
         }
     }
+    input.close();
     System.out.println("The new list is "+queue);
     }
 }

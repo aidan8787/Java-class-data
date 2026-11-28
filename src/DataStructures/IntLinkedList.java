@@ -300,14 +300,12 @@ public class IntLinkedList implements Iterable<Integer> { // implements List<T>
  }
   public void removeodd()
  {
-     int cnt=0;
          for(int i=0;i<=size;i++)
          {
             int data=get(i);
             if(data%2==1)
             {
                remove(i);
-               cnt++;
                i--;
             }
         }
