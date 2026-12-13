@@ -87,14 +87,43 @@ public class BinarySearchTree<T extends Comparable <T>> {
         if(node==null){
             return false;
         }
+        if(node.data==element)
+        {
+            return true;
+        }
         if(element.compareTo(node.data)<0){
           return search(node.left,element);
-        } else if(element.compareTo(node.data)>0){
+        }else if(element.compareTo(node.data)>0){
             return search(node.right,element);
     }
     return true;
   }
+  public void printpostOrder(){
+    postorder(root);
+    System.out.println();
+  }
 
+  private void postorder(Node node){
+    if(node==null){
+        return;
+    }
+    postorder(node.left);
+    postorder(node.right);
+    System.out.println(node.data+" ");
+  }
+ public void printpreOrder(){
+    preorder(root);
+    System.out.println();
+  }
+
+  private void preorder(Node node){
+    if(node==null){
+        return;
+    }
+     System.out.println(node.data+" ");
+    preorder(node.left);
+    preorder(node.right);
+  }
   public void printinOrder(){
     inorder(root);
     System.out.println();
@@ -108,6 +137,39 @@ public class BinarySearchTree<T extends Comparable <T>> {
     System.out.println(node.data+" ");
     inorder(node.right);
   }
+
+  public void breadthfirstSearch(){
+    Queue<Node> queue=new Queue<>();
+    queue.enqueue(root);
+    while(!queue.IsEmpty()){
+        Node node=queue.deque();
+        System.out.print(node.data+" ");
+        if(node.left!=null){
+            queue.enqueue(node.left);
+        }
+        if(node.right!=null){
+            queue.enqueue(node.right);
+        }
+    }
+    System.out.println();
+  }
+
+   public void depthfirstSearch(){
+    Stack<Node> stack=new Stack<>();
+    stack.push(root);
+    while(!stack.IsEmpty()){
+        Node node=stack.pop();
+        System.out.print(node.data+" ");
+        if(node.right!=null){
+            stack.push(node.right);
+        }
+         if(node.left!=null){
+           stack.push(node.left);
+        }
+    }
+    System.out.println();
+  }
+
   public void invert(){root=invert(root);}
   public int height(){return height(root);}
   public int width(){return width(root);}

@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
-import DataStructures.BinarySearchTree;
 
 public class Msoe2024_9 {
     public static void main(String[] args) {
@@ -19,7 +18,7 @@ public class Msoe2024_9 {
             int cf=-1;
             var g= new ArrayList<String[]>();
             while (file.hasNextLine()) {
-                temp=file.next()+" ";
+                temp=file.next();
                 if(temp.indexOf(">")>-1){
                     ce=temp.indexOf(">");
                 }
@@ -28,7 +27,7 @@ public class Msoe2024_9 {
                     re++;
                 }
                 if(temp.indexOf("f")>-1){
-                    cf=temp.indexOf(">");
+                    cf=temp.indexOf("f");
                 }
                 if(cf==-1)
                 {
@@ -48,33 +47,33 @@ public class Msoe2024_9 {
           }
           int y=re;
           int x=ce;
-          while(!current.equals("f"))
+          while(!current.equalsIgnoreCase("f"))
           {
             while(x<cf)
             {
-            if(x+1<cols&&!grid[y][x+1].equals("s")){
+            if(x+1<cols&&!grid[y][x+1].equalsIgnoreCase("s")){
                 x++;
             }else{
-                if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equals("s"))){
+                if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equalsIgnoreCase("s"))){
                     x++;
                     y++;
                 }else{
-                    if(y-1>0&&x+1<cols&&y<rf&&(!grid[y-1][x+1].equals("s"))){
+                    if(y-1>0&&x+1<cols&&y<rf&&(!grid[y-1][x+1].equalsIgnoreCase("s"))){
                     x++;
                     y++;
                 }else{
-                    while(grid[y][x+1].equals("s")){
-                        if(y<rf&& (!grid[y+1][x].equals("s"))){
+                    while(grid[y][x+1].equalsIgnoreCase("s")){
+                        if(y<rf&& (!grid[y+1][x].equalsIgnoreCase("s"))){
                             y++;
                         }else{
-                            if(y<rf&&(!grid[y+1][x-1].equals("s"))){
+                            if(y<rf&&(!grid[y+1][x-1].equalsIgnoreCase("s"))){
                              y++;
                              x--;
-                             if(grid[y][x].equals("f"))
+                             if(grid[y][x].equalsIgnoreCase("f"))
                              {
                                 break;
                              }else{
-                               if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equals("s"))){
+                               if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equalsIgnoreCase("s"))){
                                   x++;
                                   y++;
                                }
@@ -87,46 +86,46 @@ public class Msoe2024_9 {
         }
             }
             while(y<rf){
-                if(y+1<rows && (!grid[y+1][x].equals("s"))){
+                if(y+1<rows && (!grid[y+1][x].equalsIgnoreCase("s"))){
                     y++;
-                }else if(y+1<rows && x-1>0 && (!grid[y+1][x-1].equals("s"))){
+                }else if(y+1<rows && x-1>0 && (!grid[y+1][x-1].equalsIgnoreCase("s"))){
                     y++;
                     x--;
-                    if(y<rf && x+1<cols &&(!grid[y+1][x+1].equals("s"))){
+                    if(y<rf && x+1<cols &&(!grid[y+1][x+1].equalsIgnoreCase("s"))){
                         y++;
                         x++;
                     }
                 }else{
-                    if(x>cf&&grid[y][x-1].equals("s")){
+                    if(x>cf && x-1>0&&grid[y][x-1].equalsIgnoreCase("s")){
                         x--;
                     }
                 }
             }
             while(x>cf)
             {
-            if(x-1>0&&(!grid[y][x-1].equals("s"))){
+            if(x-1>0&&(!grid[y][x-1].equalsIgnoreCase("s"))){
                 x--;
             }else{
-                if(y+1<rows&&x-1>0&&y<rf&&(!grid[y+1][x-1].equals("s"))){
+                if(y+1<rows&&x-1>0&&y<rf&&(!grid[y+1][x-1].equalsIgnoreCase("s"))){
                     x--;
                     y++;
                 }else{
-                    if(y-1>0&&x-1>0&&(!grid[y-1][x-1].equals("s"))){
+                    if(y-1>0&&x-1>0&&(!grid[y-1][x-1].equalsIgnoreCase("s"))){
                     x++;
                     y++;
                 }else{
-                    while(grid[y][x+1].equals("s")){
-                        if(y<rf&& (!grid[y+1][x].equals("s"))){
+                    while(grid[y][x+1].equalsIgnoreCase("s")){
+                        if(y<rf&&(!grid[y+1][x].equalsIgnoreCase("s"))){
                             y++;
                         }else{
-                            if(y<rf&&(!grid[y+1][x-1].equals("s"))){
+                            if(y<rf&&x-1>0&&(!grid[y+1][x-1].equalsIgnoreCase("s"))){
                              y++;
                              x--;
-                             if(grid[y][x].equals("f"))
+                             if(grid[y][x].equalsIgnoreCase("f"))
                              {
                                 break;
                              }else{
-                               if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equals("s"))){
+                               if(y+1<rows&&x+1<cols&&y<rf&&(!grid[y+1][x+1].equalsIgnoreCase("s"))){
                                   x++;
                                   y++;
                                }
@@ -141,6 +140,7 @@ public class Msoe2024_9 {
           current=grid[x][y];
         }
             file.close();
+        System.out.println(spiders);
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
