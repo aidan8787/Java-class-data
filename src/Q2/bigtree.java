@@ -24,6 +24,25 @@ public class bigtree {
     }else{
         System.out.println("32 is not in the tree");
     }
-    
+     int avrage=(int)(.5*((tot*1.0)/(tree.height()+tree.width())));  
+     int num=avrage;
+     int num2=avrage;
+     while(!(tree.search(num)||tree.search(num2))){
+        num--;
+        num2++;
+     }
+     if(tree.search(num2)){
+        tree.delete(num2);
+        System.out.println(avrage+"   "+num2);
+     }else{
+        tree.delete(num);
+        System.out.println(avrage+"   "+num);
+     }
+     System.out.println("Pre Order:");
+     tree.printpreOrder();
+     System.out.println("Post Order:");
+     tree.printpostOrder();
+     System.out.println("In Order:");
+     tree.printinOrder();
     }
 }
